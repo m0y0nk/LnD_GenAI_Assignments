@@ -1,4 +1,4 @@
-// import { generateSupportReply } from "../services/support.service.js";
+import { generateSupportReply } from "../services/support.services.js";
 import { ALLOWED_TONES } from "../prompts/support.prompts.js";
 
 export const generateReply = async (req, res, next) => {
@@ -37,9 +37,10 @@ export const generateReply = async (req, res, next) => {
             });
         }
 
-        // have to implement this part, in reality we'll send the request to llm 
+        const response = await generateSupportReply(customerName, complaint, tone);
+
         return res.status(200).json({
-            response: "Hello from the support team!"
+            response
         });
 
     } catch (error) {
