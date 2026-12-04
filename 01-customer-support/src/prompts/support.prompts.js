@@ -1,0 +1,1 @@
+export const ALLOWED_TONES = ["professional", "friendly", "apologetic"]
