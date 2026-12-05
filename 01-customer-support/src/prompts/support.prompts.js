@@ -12,7 +12,7 @@ export const COMPANY_POLICIES = `
     4. Orders may be cancelled only before shipment.
 `;
 
-export const generateSupportPrompt = (
+export const generateSupportPrompt = async (
     customerName,
     customerComplaint,
     tone
