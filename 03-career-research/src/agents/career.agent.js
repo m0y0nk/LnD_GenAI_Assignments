@@ -7,7 +7,7 @@ import llm from "../config/llm.js"
 const researchAgent = createAgent({
     model: llm,
     tools: [searchTool],
-    prompt: RESEARCH_AGENT_SYSTEM_PROMPT,
+    systemPrompt: RESEARCH_AGENT_SYSTEM_PROMPT,
     name: "CareerResearchAgent",
     responseFormat: researchAgentResponseSchema
 })
