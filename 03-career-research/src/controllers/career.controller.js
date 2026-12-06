@@ -1,4 +1,4 @@
-import { AnalyzeCareerSchema } from '../schemas/career.schema.js'
+import { analyzeCareerSchema } from '../schemas/career.schema.js'
 import { analyzeCareerSpecs } from '../services/career.service.js'
 
 export const analyzeCareer = async (req, res) => {
@@ -10,7 +10,7 @@ export const analyzeCareer = async (req, res) => {
     }
 
     const requestBody = req.body
-    const parseResult = AnalyzeCareerSchema.safeParse(requestBody)
+    const parseResult = analyzeCareerSchema.safeParse(requestBody)
 
     if (!parseResult.success) {
         return res.status(400).json({
