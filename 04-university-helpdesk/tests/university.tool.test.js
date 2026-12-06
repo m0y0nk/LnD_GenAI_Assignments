@@ -9,10 +9,17 @@ test("Get university information for a specific topic (location) .", async () =>
     assert.strictEqual(result, "The semester fee payment deadline is December 5.")
 });
 
-test("should reject an unsupported topic", async () => {
+test("should reject an unsupported topic type", async () => {
     await assert.rejects(
         getUniversityInformationTool.invoke({
-            topic: "location"
+            topic: 123
         })
     );
 });
+
+test("should return 'not-found' for a topic that doesn't exist", async () => {
+
+    const result = await getUniversityInformationTool.invoke({topic: "location"})
+
+    assert.match(result, /not-found/)
+})

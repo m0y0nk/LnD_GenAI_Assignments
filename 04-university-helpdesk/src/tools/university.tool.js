@@ -9,7 +9,7 @@ const getUniversityInformation = ({ topic }) => {
 
     return topicInfo
         ? topicInfo.information
-        : "No information found!";
+        : "not-found";
 };
 
 export const getUniversityInformationTool = tool(
