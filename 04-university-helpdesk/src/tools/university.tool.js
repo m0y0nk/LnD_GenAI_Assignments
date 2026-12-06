@@ -12,7 +12,7 @@ const getUniversityInformation = ({ topic }) => {
         : "No information found!";
 };
 
-const getUniversityInformationTool = tool(
+export const getUniversityInformationTool = tool(
     getUniversityInformation,
     {
         name: "getUniversityInformation",
