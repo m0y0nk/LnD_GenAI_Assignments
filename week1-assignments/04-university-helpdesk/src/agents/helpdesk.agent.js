@@ -1,14 +1,15 @@
-import { z } from "zod"
 import "dotenv/config"
 import llm from "../config/llm.js"
 import { getUniversityInformationTool } from "../tools/university.tool.js"
 import { createAgent } from "langchain"
 import { helpdeskAgentSchemaResponseFormat } from "../schemas/helpdesk.schema.js"
+import { HELPDESK_SYSTEM_PROMPT } from "../prompts/helpdesk.prompt.js"
 
 const helpdeskAgent = createAgent({
     model: llm,
-    prompt: "You are a university helpdesk agent that answers questions regarding university topics, in the response also include the tool evidence you used to generate the answer",
+    systemPrompt: HELPDESK_SYSTEM_PROMPT,
     tools: [getUniversityInformationTool],
+    name: "UniversityHelpdeskAgent",
     responseFormat: helpdeskAgentSchemaResponseFormat
 })
 
