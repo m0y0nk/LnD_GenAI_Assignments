@@ -6,3 +6,7 @@ export const universityInformation = [
     { topic: "assignments", information: "Late submissions carry a penalty of 10% per day." },
     { topic: "scholarship", information: "Students with a CGPA above 9 are eligible to apply for a merit scholarship." }
 ];
+
+export const getTopics = () => {
+    return universityInformation.map(item => item.topic);
+};
